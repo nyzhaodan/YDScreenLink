@@ -1,0 +1,169 @@
+<Window x:Class="ScreenLink.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关于 / 支持" Height="700" Width="540"
+        Background="#0F1216" WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Dim" Color="#98A2B0"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI"/>
+        </Style>
+        <Style x:Key="LinkBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#4A8CFF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SolidBtn" TargetType="Button">
+            <Setter Property="Background" Value="#3D7BFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#232830"/>
+                                <Setter Property="Foreground" Value="#5A626C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="26,22,26,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 头 -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="英达屏幕互联" FontSize="21" FontWeight="Bold"/>
+            <TextBlock Text="YDScreenLink · 跨平台双向投屏" FontSize="12"
+                       Foreground="{StaticResource Dim}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- 版本 -->
+                <Border Background="#171C23" CornerRadius="10" Padding="16,14" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="当前版本" FontSize="12" Foreground="{StaticResource Dim}"/>
+                        <TextBlock x:Name="EditionText" Text="免费版 · 最高 720P" FontSize="14"
+                                   FontWeight="SemiBold" Margin="0,5,0,0"/>
+                        <TextBlock Text="赞赏后在下方填入激活码，解锁 1080P / 2K / 4K"
+                                   FontSize="11.5" Foreground="#6B7480" Margin="0,6,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 赞赏 -->
+                <TextBlock Text="支持一下" FontSize="13" FontWeight="SemiBold" Margin="2,0,0,8"/>
+                <Border Background="#171C23" CornerRadius="10" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="微信扫码赞赏（金额随意）" FontSize="12"
+                                   Foreground="{StaticResource Dim}" Margin="0,0,0,10"/>
+                        <Image Source="/Assets/reward.jpg" Width="290" Height="290"
+                               Stretch="Uniform" HorizontalAlignment="Center"/>
+                        <TextBlock Text="赞赏后加微信 火星刺猬，把「机器码」发给我换激活码"
+                                   FontSize="11.5" Foreground="#6B7480" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 联系 -->
+                <TextBlock Text="联系作者" FontSize="13" FontWeight="SemiBold" Margin="2,0,0,8"/>
+                <Border Background="#171C23" CornerRadius="10" Padding="16" Margin="0,0,0,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/wechat.jpg" Width="150" Height="196"
+                               Stretch="Uniform"/>
+                        <StackPanel VerticalAlignment="Center" Margin="18,0,0,0">
+                            <TextBlock Text="火星刺猬" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="微信扫码加好友" FontSize="11.5"
+                                       Foreground="{StaticResource Dim}" Margin="0,8,0,0"/>
+                            <TextBlock Text="技术问题、功能建议、激活码" FontSize="11.5"
+                                       Foreground="#6B7480" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 激活 -->
+                <TextBlock Text="高级版激活" FontSize="13" FontWeight="SemiBold" Margin="2,0,0,8"/>
+                <Border Background="#171C23" CornerRadius="10" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="本机机器码" FontSize="11.5" Foreground="{StaticResource Dim}"/>
+                        <DockPanel Margin="0,6,0,12">
+                            <Button x:Name="CopyMidBtn" DockPanel.Dock="Right" Content="复制"
+                                    Style="{StaticResource LinkBtn}" Margin="10,0,0,0"
+                                    Click="CopyMidBtn_Click"/>
+                            <TextBlock x:Name="MachineIdText" Text="----"
+                                       FontFamily="Consolas" FontSize="14.5" FontWeight="SemiBold"/>
+                        </DockPanel>
+
+                        <TextBlock Text="激活码" FontSize="11.5" Foreground="{StaticResource Dim}"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button x:Name="ActivateBtn" DockPanel.Dock="Right" Content="激活"
+                                    Style="{StaticResource SolidBtn}" Margin="10,0,0,0"
+                                    Click="ActivateBtn_Click"/>
+                            <TextBox x:Name="KeyBox" Height="34" VerticalContentAlignment="Center"
+                                     Background="#0A0D11" Foreground="White"
+                                     BorderBrush="#252A32" FontFamily="Consolas"
+                                     FontSize="13" Padding="9,0"/>
+                        </DockPanel>
+                        <TextBlock x:Name="ActivateMsg" Text="" FontSize="11.5" Margin="0,10,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 链接 -->
+                <TextBlock Text="下载与源码" FontSize="13" FontWeight="SemiBold" Margin="2,0,0,8"/>
+                <Border Background="#171C23" CornerRadius="10" Padding="16" Margin="0,0,0,4">
+                    <StackPanel>
+                        <Button Style="{StaticResource LinkBtn}" Click="OpenCnb_Click"
+                                Content="CNB 主页  cnb.cool/huoxingciwei/YDScreenLink"/>
+                        <Button Style="{StaticResource LinkBtn}" Click="OpenCnbDl_Click"
+                                Content="CNB 下载页  cnb.cool/huoxingciwei/YDScreenLink/-/releases"
+                                Margin="0,8,0,0"/>
+                        <Button Style="{StaticResource LinkBtn}" Click="OpenGh_Click"
+                                Content="GitHub 主页  github.com/huoxingciwei/YDScreenLink"
+                                Margin="0,8,0,0"/>
+                        <Button Style="{StaticResource LinkBtn}" Click="OpenGhDl_Click"
+                                Content="GitHub 下载页  github.com/huoxingciwei/YDScreenLink/releases"
+                                Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="关闭" Style="{StaticResource SolidBtn}" Height="36"
+                HorizontalAlignment="Right" Margin="0,14,0,0" Click="Close_Click"/>
+    </Grid>
+</Window>

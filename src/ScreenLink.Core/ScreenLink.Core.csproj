@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- 绿色单文件版：把 ffmpeg.exe 打进来，首次运行自动释放到 %LOCALAPPDATA%\YDScreenLink
+       平时没有这个文件就自动跳过，不影响正常开发编译 -->
+  <ItemGroup>
+    <EmbeddedResource Include="ffmpeg.exe" Condition="Exists('ffmpeg.exe')">
+      <LogicalName>ffmpeg.exe</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

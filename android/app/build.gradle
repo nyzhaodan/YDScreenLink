@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.screenlink.receiver'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.screenlink.receiver"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 为了免签名直接可装，使用调试签名
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 输出名固定，方便电脑端定位 APK
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "ScreenLink-${variant.versionName}.apk"
+        }
+    }
+}

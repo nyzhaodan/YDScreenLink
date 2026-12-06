@@ -1,0 +1,36 @@
+<Window x:Class="ScreenLink.App.ReceiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="接收画面 - 英达屏幕互联" Height="620" Width="1000"
+        MinHeight="320" MinWidth="480"
+        Background="#000000" WindowStartupLocation="CenterScreen">
+
+    <Grid x:Name="RootGrid">
+        <Image x:Name="ScreenImage" Stretch="Uniform"
+               RenderOptions.BitmapScalingMode="LowQuality"/>
+
+        <!-- 空闲提示 -->
+        <StackPanel x:Name="Waiting" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="等待对方推送画面…" FontSize="15" Foreground="#6B7480"
+                       HorizontalAlignment="Center"/>
+            <TextBlock x:Name="WaitHint" Text="" FontSize="12" Foreground="#4E565F"
+                       HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- 顶部浮动条（鼠标移上去才出现） -->
+        <Border x:Name="TopBar" VerticalAlignment="Top" Background="#CC0D0F12"
+                Padding="14,8" Opacity="0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock x:Name="StatsText" Foreground="#9AA4B2" FontSize="11.5"
+                               FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                    <Button x:Name="StopBtn" Content="停止" Click="StopBtn_Click"
+                            Foreground="White" Background="#B3242930" BorderThickness="0"
+                            Padding="14,5" Cursor="Hand" FontSize="12"/>
+                </StackPanel>
+                <TextBlock x:Name="TitleText" Text="正在接收" Foreground="#DCE2EA"
+                           FontSize="12.5" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

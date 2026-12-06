@@ -1,0 +1,26 @@
+# 编译产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# 打包产物（走 Releases 附件，不进仓库）
+dist/
+release/*
+!release/使用说明.txt
+
+# 安卓构建
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# 内嵌用的大文件（ffmpeg 220MB，超 GitHub 限制，构建时由脚本拷入）
+src/ScreenLink.Core/ffmpeg.exe
+
+# 日志与临时
+*.log
+*.tmp
