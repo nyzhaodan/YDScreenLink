@@ -7,7 +7,7 @@
 | 平台 | 地址 |
 |---|---|
 | CNB | https://cnb.cool/huoxingciwei/YDScreenLink |
-| GitHub | https://github.com/huoxingciwei/YDScreenLink |
+| GitHub | https://github.com/nyzhaodan/YDScreenLink |
 
 ## 下载
 
