@@ -10,8 +10,8 @@ android {
         applicationId "com.screenlink.receiver"
         minSdk 21
         targetSdk 35
-        versionCode 1
-        versionName "0.1.0"
+        versionCode 2
+        versionName "1.1.0"
     }
 
     buildTypes {
@@ -33,4 +33,9 @@ android {
             outputFileName = "ScreenLink-${variant.versionName}.apk"
         }
     }
+}
+
+dependencies {
+    // 只为了在下载弹窗里本地生成二维码，纯 Java，不碰网络
+    implementation 'com.google.zxing:core:3.5.3'
 }

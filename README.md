@@ -15,19 +15,25 @@
 
 | 文件 | 给谁用 | 大小 |
 |---|---|---|
-| `英达屏幕互联-Setup-1.0.0.exe` | Windows 安装版，免管理员权限，带桌面/开始菜单图标和卸载程序 | 148 MB |
+| `英达屏幕互联-Setup-1.1.0.exe` | Windows 安装版，免管理员权限，带桌面/开始菜单图标和卸载程序 | 149 MB |
 | `YDScreenLink.exe` | Windows 绿色单文件版，拷到哪都能跑，不用装 | 150 MB |
-| `ScreenLink-0.1.0.apk` | 安卓端，手机 / 平板 / 电视盒子通吃 | 69 KB |
-| `使用说明.txt` | 图文说明，装之前先看 | 3 KB |
+| `ScreenLink-1.1.0.apk` | 安卓端，手机 / 平板 / 电视盒子通吃 | 291 KB |
+| `使用说明.txt` | 图文说明，装之前先看 | 4 KB |
 
 GitHub 那一侧因为平台限制，有两个文件用了英文名，内容完全一样：
 
-- `英达屏幕互联-Setup-1.0.0.exe` → `YDScreenLink-Setup-1.0.0.exe`
+- `英达屏幕互联-Setup-1.1.0.exe` → `YDScreenLink-Setup-1.1.0.exe`
+- `ScreenLink-1.1.0.apk` → `ScreenLink.apk`
 - `使用说明.txt` → `UserGuide-CN.txt`
 
 绿色版第一次启动会慢几秒：它要把内嵌的 ffmpeg 释放到 `%LOCALAPPDATA%\YDScreenLink\`。
 
-当前版本 **v1.0.0**，改动见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **v1.1.0**，改动见 [CHANGELOG.md](CHANGELOG.md)。
+
+### v1.1.0 新增：软件里直接能看到下载页
+
+- **Windows 端**：「关于」窗口顶部显示当前版本号，下面多了一张「下载与源码」卡片，CNB / GitHub 的主页和下载页四个按钮，点一下浏览器直接打开。主界面标题栏也带上了版本号。
+- **安卓端**：主界面多了一个「下载地址 / 扫码安装」按钮（电视盒子上叫「下载地址与二维码」）。点开是下载窗口：一个现场生成的二维码，手机扫一下浏览器自动打开下载页；下面两条下载地址可以直接点开，也能一键复制。因为怕占界面地方，所以收在按钮里，不点不显示。
 
 ## 现在能做什么
 
@@ -228,9 +234,11 @@ MIT，见 [LICENSE](LICENSE)。协议、抓屏、编码全部自研或调用平�
 
 | 产物 | 说明 |
 | --- | --- |
-| `英达屏幕互联-Setup-1.0.0.exe` | 安装版，148 MB。免管理员，装到当前用户目录，带桌面/开始菜单图标和卸载程序。 |
+| `英达屏幕互联-Setup-1.1.0.exe` | 安装版，149 MB。免管理员，装到当前用户目录，带桌面/开始菜单图标和卸载程序。 |
 | `YDScreenLink.exe` | 绿色版单文件，150 MB。ffmpeg 内嵌在 exe 里，首次运行释放到 `%LOCALAPPDATA%\YDScreenLink\ffmpeg.exe`。拷到哪都能跑。 |
-| `ScreenLink-0.1.0.apk` | 安卓端，一个包通吃手机/平板/电视盒子。 |
+| `ScreenLink-1.1.0.apk` | 安卓端，一个包通吃手机/平板/电视盒子。 |
+
+文件名里的版本号来自 `build-all.ps1` 顶部的 `$ver`，`installer\ydscreenlink.iss` 的 `AppVer`、`android\app\build.gradle` 的 `versionName` 要跟着改。
 
 ### 安卓端多设备适配
 

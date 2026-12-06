@@ -9,8 +9,8 @@ public partial class AboutWindow : Window
 {
     private const string CnbHome = "https://cnb.cool/huoxingciwei/YDScreenLink";
     private const string CnbDl = "https://cnb.cool/huoxingciwei/YDScreenLink/-/releases";
-    private const string GhHome = "https://github.com/huoxingciwei/YDScreenLink";
-    private const string GhDl = "https://github.com/huoxingciwei/YDScreenLink/releases";
+    private const string GhHome = "https://github.com/nyzhaodan/YDScreenLink";
+    private const string GhDl = "https://github.com/nyzhaodan/YDScreenLink/releases";
 
     /// <summary>激活成功后触发，主界面据此刷新分辨率选项。</summary>
     public event Action? LicenseChanged;
@@ -19,6 +19,8 @@ public partial class AboutWindow : Window
     {
         InitializeComponent();
         MachineIdText.Text = License.MachineId;
+        var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+        VerText.Text = v == null ? "v1.1.0" : $"v{v.Major}.{v.Minor}.{v.Build}";
         RefreshEdition();
     }
 

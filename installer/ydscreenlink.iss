@@ -2,7 +2,7 @@
 ; 用 Inno Setup 6 编译：ISCC.exe installer\ydscreenlink.iss
 
 #define AppName "英达屏幕互联"
-#define AppVer "1.0.0"
+#define AppVer "1.1.0"
 #define AppExe "YDScreenLink.exe"
 
 [Setup]
@@ -38,7 +38,7 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 [Files]
 Source: "..\dist\绿色版\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\release\platform-tools\*"; DestDir: "{app}\platform-tools"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\android\app\build\outputs\apk\release\ScreenLink-0.1.0.apk"; DestDir: "{app}"; DestName: "ScreenLink.apk"; Flags: ignoreversion
+Source: "..\release\ScreenLink.apk"; DestDir: "{app}"; DestName: "ScreenLink.apk"; Flags: ignoreversion
 Source: "..\release\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

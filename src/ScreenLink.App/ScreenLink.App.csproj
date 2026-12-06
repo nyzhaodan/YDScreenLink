@@ -18,8 +18,8 @@
     <AssemblyName>YDScreenLink</AssemblyName>
     <RootNamespace>ScreenLink.App</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
     <Company>英达 · 火星刺猬</Company>
     <Product>英达屏幕互联 YDScreenLink</Product>
     <AssemblyTitle>英达屏幕互联</AssemblyTitle>

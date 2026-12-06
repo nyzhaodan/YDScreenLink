@@ -1,5 +1,34 @@
 # 更新日志
 
+## v1.1.0 — 2026-12-07
+
+这一版不加新协议，只解决「装完找不到下载页、不知道自己是哪个版本」的麻烦事。
+
+### Windows 端
+
+- 「关于」窗口顶部显示当前版本号（读程序集版本，不是写死的）。
+- 「关于」窗口新增「下载与源码」卡片，列出四个地址，点一下直接打开：
+  - CNB 主页　`cnb.cool/huoxingciwei/YDScreenLink`
+  - CNB 下载页 `cnb.cool/huoxingciwei/YDScreenLink/-/releases`
+  - GitHub 主页　`github.com/nyzhaodan/YDScreenLink`
+  - GitHub 下载页 `github.com/nyzhaodan/YDScreenLink/releases`
+- 主界面标题栏右侧显示版本号，窗口宽度加了 56px，本机名 + IP 不再被挤掉。
+- 底部按钮文案由「关于 / 赞赏」改为「关于 / 下载 / 赞赏」。
+
+### 安卓端
+
+- 主界面新增「下载地址 / 扫码安装」按钮（电视盒子上是「下载地址与二维码」），点开弹出下载窗口：
+  - 现场用 zxing 生成二维码，指向 CNB 下载页，手机扫一下浏览器自动打开。
+  - 两条下载地址（CNB 国外 / GitHub 国内标注）可直接点开，也可「复制地址」。
+  - 界面空间有限，所以做成按钮，不点上就不占地方。
+- 版本号 0.1.0 → 1.1.0，versionCode 1 → 2，与桌面端对齐。
+
+### 打包
+
+- `build-all.ps1` 支持版本变量，安装包、APK、发布目录文件名自动带版本号。
+- 安装包脚本不再写死 APK 文件名，改用 `release\ScreenLink.apk` 中转，升版本只改一处。
+- ISCC 编译失败不再静默跳过（之前会拿旧安装包顶包）。
+
 ## v1.0.0 — 2026-12-07
 
 首个正式版，三形态同步发布：Windows 安装版、Windows 绿色单文件版、安卓通用 APK。

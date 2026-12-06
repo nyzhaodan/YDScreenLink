@@ -43,6 +43,7 @@ public class MainActivity extends Activity
     private LinearLayout colRoot;
     private TextView brandView;
     private TextView subView;
+    private TextView dlBtn;
 
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable statsTick = new Runnable() {
@@ -197,6 +198,27 @@ public class MainActivity extends Activity
         hintText.setGravity(Gravity.CENTER);
         hintText.setPadding(0, dp(26), 0, 0);
         col.addView(hintText);
+
+        // ---- 下载地址 / 二维码（收成一个按钮，点上才展开）----
+        dlBtn = new TextView(this);
+        dlBtn.setText(isTouchDevice() ? "下载地址 / 扫码安装" : "下载地址与二维码");
+        dlBtn.setTextColor(0xFF9FB4D8);
+        dlBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        dlBtn.setGravity(Gravity.CENTER);
+        dlBtn.setPadding(dp(16), dp(8), dp(16), dp(8));
+        dlBtn.setFocusable(true);
+        dlBtn.setClickable(true);
+        GradientDrawable db = new GradientDrawable();
+        db.setColor(0xFF141B28);
+        db.setCornerRadius(dp(20));
+        db.setStroke(dp(1), 0xFF26303F);
+        dlBtn.setBackground(db);
+        dlBtn.setOnClickListener(v -> DownloadDialog.show(MainActivity.this));
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dlp.topMargin = dp(14);
+        dlp.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(dlBtn, dlp);
 
         applyLayout();
         return stage;
