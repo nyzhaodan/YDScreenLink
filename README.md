@@ -11,13 +11,19 @@
 
 ## 下载
 
-去 Releases 页面下，三个文件按需选：
+去 Releases 页面下，四个文件按需选：
 
 | 文件 | 给谁用 | 大小 |
 |---|---|---|
 | `英达屏幕互联-Setup-1.0.0.exe` | Windows 安装版，免管理员权限，带桌面/开始菜单图标和卸载程序 | 148 MB |
 | `YDScreenLink.exe` | Windows 绿色单文件版，拷到哪都能跑，不用装 | 150 MB |
 | `ScreenLink-0.1.0.apk` | 安卓端，手机 / 平板 / 电视盒子通吃 | 69 KB |
+| `使用说明.txt` | 图文说明，装之前先看 | 3 KB |
+
+GitHub 那一侧因为平台限制，有两个文件用了英文名，内容完全一样：
+
+- `英达屏幕互联-Setup-1.0.0.exe` → `YDScreenLink-Setup-1.0.0.exe`
+- `使用说明.txt` → `UserGuide-CN.txt`
 
 绿色版第一次启动会慢几秒：它要把内嵌的 ffmpeg 释放到 `%LOCALAPPDATA%\YDScreenLink\`。
 
